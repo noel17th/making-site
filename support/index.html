@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>応援する | テセ絵本 制作過程・公開サイト</title>
+  <meta name="description" content="テセ絵本の制作を応援してください。登録すると制作の最新情報をいち早くお届けします。" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    /* ===== 応援ページ専用スタイル ===== */
+
+    .page-hero {
+      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 100%);
+      padding: 120px 0 64px;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(255,255,255,.03) 50px, rgba(255,255,255,.03) 51px),
+        repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,.03) 50px, rgba(255,255,255,.03) 51px);
+    }
+
+    .page-hero__inner { position: relative; z-index: 1; }
+
+    .page-hero h1 {
+      font-family: var(--font-hand);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin: 16px 0 12px;
+    }
+
+    .page-hero p {
+      color: rgba(255,255,255,.75);
+      font-size: .95rem;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* 応援のメリット */
+    .benefits {
+      background: var(--white);
+    }
+
+    .benefits__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .benefit-card {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+
+    .benefit-card:hover {
+      border-color: var(--green-pale);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .benefit-card__icon {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .benefit-card__title {
+      font-family: var(--font-hand);
+      font-size: 1.1rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .benefit-card__desc {
+      font-size: .85rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+
+    /* フォームセクション */
+    .form-section {
+      background: var(--cream);
+    }
+
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 56px;
+      max-width: 680px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .form-card__emoji {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .form-card__title {
+      font-family: var(--font-hand);
+      font-size: 1.8rem;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+
+    .form-card__desc {
+      font-size: .9rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+      margin-bottom: 36px;
+    }
+
+    .form-card__items {
+      text-align: left;
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 32px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-card__items li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .875rem;
+      color: var(--text-mid);
+    }
+
+    .form-card__items li::before {
+      content: '✓';
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .form-card__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 18px 40px;
+      border-radius: 100px;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(245,120,42,.4);
+    }
+
+    .form-card__btn:hover {
+      background: var(--orange-light);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(245,120,42,.5);
+    }
+
+    .form-card__privacy {
+      font-size: .75rem;
+      color: var(--text-light);
+      margin-top: 16px;
+    }
+
+    /* SNSシェア */
+    .share-section {
+      background: var(--white);
+    }
+
+    .share-section__inner {
+      text-align: center;
+    }
+
+    .share-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .share-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .share-btn--x {
+      background: #000;
+      color: #fff;
+    }
+
+    .share-btn--line {
+      background: #06c755;
+      color: #fff;
+    }
+
+    .share-btn--copy {
+      background: var(--cream-dark);
+      color: var(--text-dark);
+      border: 2px solid var(--cream-dark);
+    }
+
+    /* ロードマップ */
+    .roadmap-section {
+      background: linear-gradient(160deg, var(--green-dark), var(--green-mid));
+      color: var(--white);
+    }
+
+    .roadmap-title {
+      font-family: var(--font-hand);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 12px;
+    }
+
+    .roadmap-subtitle {
+      color: rgba(255,255,255,.65);
+      font-size: .9rem;
+      margin-bottom: 48px;
+    }
+
+    .roadmap-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .roadmap-steps::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: rgba(255,255,255,.15);
+    }
+
+    .roadmap-step {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      position: relative;
+    }
+
+    .roadmap-step__dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .roadmap-step--done .roadmap-step__dot {
+      background: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .roadmap-step--active .roadmap-step__dot {
+      background: rgba(245,120,42,.3);
+      border-color: var(--orange);
+      box-shadow: 0 0 0 6px rgba(245,120,42,.15);
+      animation: glowPulse 2s infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(245,120,42,.15); }
+      50%       { box-shadow: 0 0 0 10px rgba(245,120,42,.05); }
+    }
+
+    .roadmap-step__body {
+      padding-top: 10px;
+    }
+
+    .roadmap-step__title {
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .roadmap-step--pending .roadmap-step__title {
+      color: rgba(255,255,255,.5);
+    }
+
+    .roadmap-step__desc {
+      font-size: .82rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.7;
+    }
+
+    .roadmap-step__badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .badge--done   { background: rgba(255,255,255,.15); color: rgba(255,255,255,.7); }
+    .badge--active { background: var(--orange); color: #fff; }
+
+    @media (max-width: 768px) {
+      .benefits__grid { grid-template-columns: 1fr; }
+      .form-card { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ナビゲーション -->
+<nav class="navbar" aria-label="メインナビゲーション">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo" id="nav-logo">
+      <div class="navbar__logo-icon">⚽</div>
+      テセ絵本 制作日誌
+    </a>
+    <ul class="navbar__links">
+      <li><a href="/" id="nav-home">トップ</a></li>
+      <li><a href="/storyboard/" id="nav-storyboard">絵コンテ</a></li>
+      <li><a href="/support/" class="active" id="nav-support">応援する</a></li>
+    </ul>
+    <a href="https://tese-ehon.framer.website/" target="_blank" rel="noopener" class="navbar__links navbar__external" id="nav-external">
+      テセ絵本プロジェクト ↗
+    </a>
+  </div>
+</nav>
+
+<!-- ページヒーロー -->
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <span class="tag tag--orange">🤝 応援する</span>
+    <h1>一緒に絵本を育てよう</h1>
+    <p>
+      あなたの応援が、テセ絵本を完成させる力になります。<br>
+      登録するだけで、制作の最新情報をいち早くお届けします。
+    </p>
+  </div>
+</section>
+
+<!-- 応援するメリット -->
+<section class="section benefits" aria-label="応援のメリット">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:48px;">
+      <span class="tag tag--green">📣 応援すると</span>
+      <h2 class="section-title" style="margin-top:16px;">応援者になると、こんないいことが</h2>
+    </div>
+    <div class="benefits__grid">
+      <div class="benefit-card fade-in">
+        <span class="benefit-card__icon">📬</span>
+        <h3 class="benefit-card__title">最新情報を先行受け取り</h3>
+        <p class="benefit-card__desc">新しい絵コンテが公開される前に、いち早くメールでお知らせします。</p>
+      </div>
+      <div class="benefit-card fade-in">
+        <span class="benefit-card__icon">🎨</span>
+        <h3 class="benefit-card__title">制作の裏側に参加</h3>
+        <p class="benefit-card__desc">制作チームの試行錯誤や、絵コンテが変化していく様子を一緒に見守れます。</p>
+      </div>
+      <div class="benefit-card fade-in">
+        <span class="benefit-card__icon">📖</span>
+        <h3 class="benefit-card__title">完成時の特別なお知らせ</h3>
+        <p class="benefit-card__desc">絵本が完成した際に、応援者の方へ最初にご連絡します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 登録フォーム -->
+<section class="section form-section" id="register" aria-label="応援者登録">
+  <div class="container">
+    <div class="form-card fade-in">
+      <span class="form-card__emoji">✍️</span>
+      <h2 class="form-card__title">応援者として登録する</h2>
+      <p class="form-card__desc">
+        フォームにお名前とメールアドレスを入力してください。<br>
+        制作チームから直接ご連絡させていただきます。
+      </p>
+      <ul class="form-card__items">
+        <li>登録は無料・いつでも解除できます</li>
+        <li>スパムメールは一切送りません</li>
+        <li>制作に関する情報のみお届けします</li>
+        <li>いただいた情報は第三者に提供しません</li>
+      </ul>
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSfExample/viewform"
+        target="_blank"
+        rel="noopener"
+        class="form-card__btn"
+        id="register-form-btn"
+      >
+        📝 登録フォームを開く（無料）
+      </a>
+      <p class="form-card__privacy">※ リンクをクリックすると Google フォームが開きます</p>
+    </div>
+  </div>
+</section>
+
+<!-- SNSシェア -->
+<section class="section share-section" aria-label="SNSシェア">
+  <div class="container share-section__inner">
+    <span class="tag tag--green">📢 シェアする</span>
+    <h2 class="section-title" style="margin-top:16px;">友達にも教えてあげてください</h2>
+    <p style="color:var(--text-light); font-size:.9rem; margin-top:8px;">
+      シェアすることも大きな応援になります。
+    </p>
+    <div class="share-buttons">
+      <button class="share-btn share-btn--x" id="share-x" aria-label="Xでシェア">
+        𝕏 Xでシェア
+      </button>
+      <button class="share-btn share-btn--line" id="share-line" aria-label="LINEでシェア">
+        💬 LINEでシェア
+      </button>
+      <button class="share-btn share-btn--copy" id="share-copy" aria-label="URLをコピー">
+        🔗 URLをコピー
+      </button>
+    </div>
+    <p id="copy-msg" style="margin-top:12px; font-size:.8rem; color:var(--green-mid); opacity:0; transition:opacity .3s;">
+      ✓ URLをコピーしました！
+    </p>
+  </div>
+</section>
+
+<!-- ロードマップ -->
+<section class="section roadmap-section" aria-label="制作ロードマップ">
+  <div class="container" style="text-align:center;">
+    <h2 class="roadmap-title">制作ロードマップ</h2>
+    <p class="roadmap-subtitle">テセ絵本の完成までの旅路</p>
+    <div class="roadmap-steps">
+      <div class="roadmap-step roadmap-step--done">
+        <div class="roadmap-step__dot">✓</div>
+        <div class="roadmap-step__body">
+          <h3 class="roadmap-step__title">
+            絵本のテーマ・ストーリー確定
+            <span class="roadmap-step__badge badge--done">完了</span>
+          </h3>
+          <p class="roadmap-step__desc">「まわりを活かせば、自分も活きる」のテーマのもと、ストーリーラインを確定しました。</p>
+        </div>
+      </div>
+      <div class="roadmap-step roadmap-step--done">
+        <div class="roadmap-step__dot">✓</div>
+        <div class="roadmap-step__body">
+          <h3 class="roadmap-step__title">
+            作画担当のコンテスト実施
+            <span class="roadmap-step__badge badge--done">完了</span>
+          </h3>
+          <p class="roadmap-step__desc">絵本の作画担当を選考するコンテストを開催しました。</p>
+        </div>
+      </div>
+      <div class="roadmap-step roadmap-step--active">
+        <div class="roadmap-step__dot">✏️</div>
+        <div class="roadmap-step__body">
+          <h3 class="roadmap-step__title">
+            絵コンテ制作中
+            <span class="roadmap-step__badge badge--active">進行中</span>
+          </h3>
+          <p class="roadmap-step__desc">全10ページの絵コンテを順番に制作・公開しています。現在1ページ目を公開中。</p>
+        </div>
+      </div>
+      <div class="roadmap-step roadmap-step--pending">
+        <div class="roadmap-step__dot">🎨</div>
+        <div class="roadmap-step__body">
+          <h3 class="roadmap-step__title">本制作（作画）開始</h3>
+          <p class="roadmap-step__desc">絵コンテをもとに、選ばれた作画担当者が本番の絵を描き上げます。</p>
+        </div>
+      </div>
+      <div class="roadmap-step roadmap-step--pending">
+        <div class="roadmap-step__dot">📖</div>
+        <div class="roadmap-step__body">
+          <h3 class="roadmap-step__title">絵本完成・配布</h3>
+          <p class="roadmap-step__desc">完成した絵本を応援者の皆さまへ最初にお届けします。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <div class="footer__brand">テセ絵本 制作過程・公開サイト</div>
+      <p class="footer__tagline">元プロサッカー選手・鄭大世さんの物語を絵本に。</p>
+    </div>
+    <div class="footer__links">
+      <a href="/" id="footer-home">トップ</a>
+      <a href="/storyboard/" id="footer-storyboard">絵コンテギャラリー</a>
+      <a href="/support/" id="footer-support">応援する</a>
+      <a href="https://tese-ehon.framer.website/" target="_blank" rel="noopener" id="footer-external">テセ絵本プロジェクト ↗</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer__copy">© 2025 テセ絵本プロジェクト（はなうたFC）All rights reserved.</p>
+  </div>
+</footer>
+
+<script type="module" src="/src/support.js"></script>
+</body>
+</html>

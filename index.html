@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>テセ絵本 制作過程・公開サイト</title>
+  <meta name="description" content="元プロサッカー選手・鄭大世さんの実体験を元にした絵本「テセ絵本」の制作過程を公開しています。絵コンテから完成まで、一緒に物語を育てましょう。" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    /* ===== トップページ専用スタイル ===== */
+
+    /* --- ヒーローセクション --- */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 60%, #1e5c38 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding-top: 64px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,.03) 60px, rgba(255,255,255,.03) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,.03) 60px, rgba(255,255,255,.03) 61px);
+    }
+
+    /* サッカーボール装飾 */
+    .hero-ball {
+      position: absolute;
+      right: -60px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 500px;
+      height: 500px;
+      opacity: .07;
+      animation: floatBall 8s ease-in-out infinite;
+    }
+
+    @keyframes floatBall {
+      0%, 100% { transform: translateY(-50%) rotate(0deg); }
+      50%       { transform: translateY(-53%) rotate(15deg); }
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,120,42,.2);
+      border: 1px solid rgba(245,120,42,.5);
+      color: var(--orange-light);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      margin-bottom: 20px;
+    }
+
+    .hero__label-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(1.3); }
+    }
+
+    .hero__title {
+      font-family: var(--font-hand);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .hero__title em {
+      font-style: normal;
+      color: var(--orange-light);
+    }
+
+    .hero__desc {
+      color: rgba(255,255,255,.75);
+      font-size: .95rem;
+      line-height: 1.9;
+      margin-bottom: 36px;
+    }
+
+    .hero__ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* 進捗カード */
+    .hero__card {
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .hero__card-title {
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 20px;
+    }
+
+    .progress-display {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .progress-num {
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--orange-light);
+      line-height: 1;
+    }
+
+    .progress-sep {
+      font-size: 2rem;
+      color: rgba(255,255,255,.4);
+    }
+
+    .progress-total {
+      font-size: 1.5rem;
+      color: rgba(255,255,255,.4);
+    }
+
+    .progress-label {
+      font-size: .825rem;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 20px;
+    }
+
+    .progress-bar-wrap {
+      background: rgba(255,255,255,.1);
+      border-radius: 100px;
+      height: 8px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-light));
+      transition: width 1.5s cubic-bezier(.25,.46,.45,.94);
+    }
+
+    .hero__latest-label {
+      font-size: .75rem;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 12px;
+    }
+
+    .hero__latest-img {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: rgba(0,0,0,.3);
+    }
+
+    .hero__latest-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .hero__latest-img:hover img { transform: scale(1.03); }
+
+    .hero__latest-img::after {
+      content: '拡大して見る ↗';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.7));
+      color: var(--white);
+      font-size: .75rem;
+      padding: 20px 12px 12px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .hero__latest-img:hover::after { opacity: 1; }
+
+    /* --- 絵本について --- */
+    .about {
+      background: var(--white);
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about__theme {
+      font-family: var(--font-hand);
+      font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+      color: var(--green-dark);
+      background: var(--green-pale);
+      padding: 20px 28px;
+      border-radius: var(--radius-md);
+      border-left: 5px solid var(--green-mid);
+      margin: 24px 0;
+    }
+
+    .about__points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about__points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: .9rem;
+      color: var(--text-mid);
+    }
+
+    .about__points li::before {
+      content: '⚽';
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .about__image-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .about__img-card {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--cream-dark);
+      position: relative;
+    }
+
+    .about__img-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .about__img-card:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 16/7;
+    }
+
+    /* --- 最新の絵コンテプレビュー --- */
+    .preview {
+      background: var(--cream);
+    }
+
+    .preview__card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      max-height: 480px;
+    }
+
+    .preview__img {
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .preview__img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .preview__img:hover img { transform: scale(1.02); }
+
+    .preview__body {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .preview__num {
+      font-family: var(--font-hand);
+      font-size: .85rem;
+      color: var(--green-mid);
+      margin-bottom: 8px;
+    }
+
+    .preview__title {
+      font-family: var(--font-hand);
+      font-size: 1.3rem;
+      color: var(--green-dark);
+      margin-bottom: 16px;
+    }
+
+    .preview__text {
+      font-size: .875rem;
+      color: var(--text-mid);
+      white-space: pre-line;
+      line-height: 1.9;
+      flex: 1;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+    }
+
+    .preview__date {
+      font-size: .75rem;
+      color: var(--text-light);
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--cream-dark);
+    }
+
+    /* --- 応援CTA --- */
+    .cta-section {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: var(--white);
+      text-align: center;
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '⚽';
+      position: absolute;
+      font-size: 200px;
+      opacity: .05;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .cta__title {
+      font-family: var(--font-hand);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 16px;
+    }
+
+    .cta__desc {
+      color: rgba(255,255,255,.75);
+      font-size: .95rem;
+      max-width: 500px;
+      margin: 0 auto 36px;
+      line-height: 1.9;
+    }
+
+    .cta__buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* モーダル */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s, visibility .3s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(.95);
+      transition: transform .3s;
+    }
+
+    .modal-overlay.open .modal { transform: scale(1); }
+
+    .modal__img {
+      width: 100%;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      overflow: hidden;
+    }
+
+    .modal__img img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      background: var(--cream-dark);
+    }
+
+    .modal__body {
+      padding: 32px;
+    }
+
+    .modal__close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.5);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .modal__title {
+      font-family: var(--font-hand);
+      font-size: 1.4rem;
+      color: var(--green-dark);
+      margin-bottom: 16px;
+    }
+
+    .modal__text {
+      font-size: .9rem;
+      white-space: pre-line;
+      line-height: 2;
+      color: var(--text-mid);
+      margin-bottom: 20px;
+    }
+
+    .modal__note {
+      background: var(--green-pale);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      font-size: .85rem;
+      color: var(--green-dark);
+    }
+
+    .modal__note strong { display: block; margin-bottom: 6px; }
+
+    /* レスポンシブ */
+    @media (max-width: 900px) {
+      .hero__inner { grid-template-columns: 1fr; gap: 40px; }
+      .about__grid { grid-template-columns: 1fr; }
+      .preview__card { grid-template-columns: 1fr; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== ナビゲーション ========== -->
+<nav class="navbar" aria-label="メインナビゲーション">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo" id="nav-logo">
+      <div class="navbar__logo-icon">⚽</div>
+      テセ絵本 制作日誌
+    </a>
+    <ul class="navbar__links">
+      <li><a href="/" class="active" id="nav-home">トップ</a></li>
+      <li><a href="/storyboard/" id="nav-storyboard">絵コンテ</a></li>
+      <li><a href="/support/" id="nav-support">応援する</a></li>
+    </ul>
+    <a href="https://tese-ehon.framer.website/" target="_blank" rel="noopener" class="navbar__links navbar__external" id="nav-external">
+      テセ絵本プロジェクト ↗
+    </a>
+  </div>
+</nav>
+
+<!-- ========== ヒーロー ========== -->
+<section class="hero" aria-label="ヒーローバナー">
+  <svg class="hero-ball" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="100" cy="100" r="98" fill="white"/>
+    <path d="M100 2 L120 60 L180 60 L130 95 L150 155 L100 120 L50 155 L70 95 L20 60 L80 60 Z" fill="#333" opacity=".15"/>
+  </svg>
+
+  <div class="hero__inner">
+    <!-- 左：テキスト -->
+    <div>
+      <div class="hero__label">
+        <span class="hero__label-dot"></span>
+        制作進行中
+      </div>
+      <h1 class="hero__title">
+        今、物語が<br>
+        <em>生まれています</em>
+      </h1>
+      <p class="hero__desc">
+        元プロサッカー選手・鄭大世さんの実体験をもとにした<br>
+        絵本「テセ絵本」。<br>
+        制作の裏側を、あなたと一緒に歩んでいきます。
+      </p>
+      <div class="hero__ctas">
+        <a href="/storyboard/" class="btn btn--primary" id="hero-btn-storyboard">
+          ✏️ 絵コンテを見る
+        </a>
+        <a href="/support/" class="btn btn--white" id="hero-btn-support">
+          🤝 応援する
+        </a>
+      </div>
+    </div>
+
+    <!-- 右：進捗カード -->
+    <div class="hero__card" id="hero-card">
+      <p class="hero__card-title">📊 制作進捗</p>
+      <div class="progress-display">
+        <span class="progress-num" id="published-count">0</span>
+        <span class="progress-sep">/</span>
+        <span class="progress-total" id="total-count">10</span>
+      </div>
+      <p class="progress-label">ページ公開済み</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-bar" style="width: 0%"></div>
+      </div>
+      <p class="hero__latest-label">最新の絵コンテ</p>
+      <div class="hero__latest-img" id="latest-preview" role="button" aria-label="最新の絵コンテを拡大表示">
+        <img id="latest-img" src="" alt="最新の絵コンテ" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 絵本について ========== -->
+<section class="section about" id="about" aria-label="絵本について">
+  <div class="container">
+    <div class="about__grid">
+      <div class="fade-in">
+        <span class="tag tag--green">📖 絵本について</span>
+        <h2 class="section-title" style="margin-top:16px">テセ絵本が伝えること</h2>
+        <div class="about__theme">
+          『まわりを活かせば、自分も活きる』
+        </div>
+        <p style="color:var(--text-mid); font-size:.9rem; margin-bottom:20px; line-height:1.9;">
+          自己肯定感が低く、生きづらさを感じる人たちに向けて、<br>
+          鄭大世さんのサッカー人生を通した「生きる力」を届けます。
+        </p>
+        <ul class="about__points">
+          <li>チームの中での自分の役割・価値を認めること</li>
+          <li>チームとして一緒に結果を目指すこと</li>
+          <li>がんばりを認めてくれる存在がいること</li>
+        </ul>
+        <a href="https://tese-ehon.framer.website/about-ehon" target="_blank" rel="noopener"
+           class="btn btn--ghost" style="margin-top:28px" id="about-link">
+          絵本の詳細を見る ↗
+        </a>
+      </div>
+
+      <div class="about__image-grid fade-in">
+        <div class="about__img-card">
+          <img id="about-img" src="/storyboards/絵コンテ案_01_01.png" alt="絵コンテサンプル" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 最新の絵コンテ ========== -->
+<section class="section preview" id="latest" aria-label="最新の絵コンテ">
+  <div class="container">
+    <span class="tag tag--orange">✏️ 最新公開</span>
+    <h2 class="section-title" style="margin-top:16px">最新の絵コンテ</h2>
+    <p class="section-subtitle">現在制作中のラフスケッチをご覧いただけます</p>
+
+    <div class="preview__card fade-in" id="latest-card">
+      <div class="preview__img" id="preview-img-wrap" role="button" aria-label="絵コンテを拡大">
+        <img id="preview-img" src="" alt="絵コンテ" />
+      </div>
+      <div class="preview__body">
+        <div>
+          <p class="preview__num" id="preview-num">Page 1</p>
+          <h3 class="preview__title" id="preview-title">読み込み中...</h3>
+          <p class="preview__text" id="preview-text"></p>
+        </div>
+        <div>
+          <p class="preview__date" id="preview-date"></p>
+          <a href="/storyboard/" class="btn btn--primary" style="margin-top:16px" id="preview-more-btn">
+            全ての絵コンテを見る →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 応援CTA ========== -->
+<section class="cta-section" id="cta" aria-label="応援募集">
+  <div class="container" style="position:relative; z-index:1;">
+    <h2 class="cta__title">一緒に絵本を育てませんか？</h2>
+    <p class="cta__desc">
+      あなたの応援が、この物語を完成させる力になります。<br>
+      制作過程の最新情報をいち早くお届けします。
+    </p>
+    <div class="cta__buttons">
+      <a href="/support/" class="btn btn--white" id="cta-support-btn">🤝 応援者として登録する</a>
+      <a href="/storyboard/" class="btn btn--ghost" style="border-color:rgba(255,255,255,.5); color:white;" id="cta-storyboard-btn">
+        ✏️ 絵コンテを見る
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== フッター ========== -->
+<footer class="footer" aria-label="フッター">
+  <div class="footer__inner">
+    <div>
+      <div class="footer__brand">テセ絵本 制作過程・公開サイト</div>
+      <p class="footer__tagline">
+        元プロサッカー選手・鄭大世さんの物語を絵本に。<br>
+        制作の全過程をここで公開しています。
+      </p>
+    </div>
+    <div class="footer__links">
+      <a href="/" id="footer-home">トップ</a>
+      <a href="/storyboard/" id="footer-storyboard">絵コンテギャラリー</a>
+      <a href="/support/" id="footer-support">応援する</a>
+      <a href="https://tese-ehon.framer.website/" target="_blank" rel="noopener" id="footer-external">テセ絵本プロジェクト ↗</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer__copy">© 2025 テセ絵本プロジェクト（はなうたFC）All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- モーダル -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="絵コンテ詳細">
+  <div class="modal" style="position:relative;">
+    <button class="modal__close" id="modal-close" aria-label="閉じる">✕</button>
+    <div class="modal__img">
+      <img id="modal-img" src="" alt="絵コンテ詳細" />
+    </div>
+    <div class="modal__body">
+      <h3 class="modal__title" id="modal-title"></h3>
+      <p class="modal__text" id="modal-text"></p>
+      <div class="modal__note">
+        <strong>✏️ 制作ノート</strong>
+        <span id="modal-note"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>絵コンテギャラリー | テセ絵本 制作過程・公開サイト</title>
+  <meta name="description" content="テセ絵本の制作中絵コンテを順番に公開しています。ラフスケッチから完成への旅をご覧ください。" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    /* ===== 絵コンテギャラリー専用スタイル ===== */
+
+    .page-hero {
+      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 100%);
+      padding: 120px 0 64px;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(255,255,255,.03) 50px, rgba(255,255,255,.03) 51px),
+        repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,.03) 50px, rgba(255,255,255,.03) 51px);
+    }
+
+    .page-hero__inner { position: relative; z-index: 1; }
+
+    .page-hero h1 {
+      font-family: var(--font-hand);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin: 16px 0 12px;
+    }
+
+    .page-hero p {
+      color: rgba(255,255,255,.75);
+      font-size: .95rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* 進捗バー */
+    .gallery-progress {
+      background: var(--white);
+      padding: 28px 0;
+      border-bottom: 1px solid var(--cream-dark);
+      position: sticky;
+      top: 64px;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gallery-progress__inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .gallery-progress__label {
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      color: var(--green-dark);
+      white-space: nowrap;
+    }
+
+    .gallery-progress__bar-wrap {
+      flex: 1;
+      background: var(--cream-dark);
+      border-radius: 100px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .gallery-progress__bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-light));
+      transition: width 1.2s cubic-bezier(.25,.46,.45,.94);
+    }
+
+    .gallery-progress__count {
+      font-weight: 700;
+      color: var(--orange);
+      white-space: nowrap;
+      font-size: .9rem;
+    }
+
+    /* グリッド */
+    .gallery-section {
+      padding: 64px 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    /* カード：公開済み */
+    .storyboard-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+      position: relative;
+    }
+
+    .storyboard-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .storyboard-card__badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      z-index: 2;
+    }
+
+    .storyboard-card__img {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--cream-dark);
+    }
+
+    .storyboard-card__img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .storyboard-card:hover .storyboard-card__img img {
+      transform: scale(1.04);
+    }
+
+    .storyboard-card__body {
+      padding: 20px;
+    }
+
+    .storyboard-card__num {
+      font-size: .75rem;
+      color: var(--green-mid);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .storyboard-card__title {
+      font-family: var(--font-hand);
+      font-size: 1.1rem;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .storyboard-card__text {
+      font-size: .8rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .storyboard-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--cream-dark);
+    }
+
+    .storyboard-card__date {
+      font-size: .72rem;
+      color: var(--text-light);
+    }
+
+    .storyboard-card__arrow {
+      font-size: .85rem;
+      color: var(--orange);
+      font-weight: 700;
+      transition: transform .2s;
+    }
+
+    .storyboard-card:hover .storyboard-card__arrow {
+      transform: translateX(4px);
+    }
+
+    /* カード：ロック済み */
+    .storyboard-card--locked {
+      cursor: default;
+      opacity: .85;
+    }
+
+    .storyboard-card--locked:hover {
+      transform: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .storyboard-card__locked-img {
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: rgba(255,255,255,.6);
+    }
+
+    .storyboard-card__locked-icon {
+      font-size: 2.4rem;
+    }
+
+    .storyboard-card__locked-text {
+      font-size: .8rem;
+      font-family: var(--font-hand);
+    }
+
+    /* モーダル */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.8);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s, visibility .3s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 980px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      transform: scale(.95) translateY(16px);
+      transition: transform .3s;
+      position: relative;
+    }
+
+    .modal-overlay.open .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal__close {
+      position: sticky;
+      top: 16px;
+      float: right;
+      margin: 16px 16px 0 0;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.15);
+      border: none;
+      color: var(--text-dark);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 10;
+      transition: background .2s;
+    }
+
+    .modal__close:hover { background: rgba(0,0,0,.3); color: var(--white); }
+
+    .modal__content {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .modal__img-wrap {
+      background: var(--cream-dark);
+      border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+      overflow: hidden;
+      max-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .modal__img-wrap img {
+      width: 100%;
+      object-fit: contain;
+    }
+
+    .modal__body {
+      padding: 40px 32px;
+      overflow-y: auto;
+    }
+
+    .modal__num {
+      font-size: .8rem;
+      color: var(--green-mid);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .modal__title {
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      color: var(--green-dark);
+      margin-bottom: 20px;
+    }
+
+    .modal__divider {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 10px;
+    }
+
+    .modal__text {
+      font-size: .9rem;
+      white-space: pre-line;
+      line-height: 2;
+      color: var(--text-mid);
+      margin-bottom: 24px;
+      padding: 16px;
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--green-pale);
+    }
+
+    .modal__note {
+      background: #fff8f0;
+      border: 1px solid #ffe0c0;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-size: .85rem;
+      color: #7a4a00;
+    }
+
+    .modal__note-label {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .modal__date {
+      font-size: .75rem;
+      color: var(--text-light);
+      margin-top: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .modal__content { grid-template-columns: 1fr; }
+      .modal__img-wrap { border-radius: var(--radius-lg) var(--radius-lg) 0 0; max-height: 50vw; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .gallery-progress__inner { flex-wrap: wrap; gap: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ナビゲーション -->
+<nav class="navbar" aria-label="メインナビゲーション">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo" id="nav-logo">
+      <div class="navbar__logo-icon">⚽</div>
+      テセ絵本 制作日誌
+    </a>
+    <ul class="navbar__links">
+      <li><a href="/" id="nav-home">トップ</a></li>
+      <li><a href="/storyboard/" class="active" id="nav-storyboard">絵コンテ</a></li>
+      <li><a href="/support/" id="nav-support">応援する</a></li>
+    </ul>
+    <a href="https://tese-ehon.framer.website/" target="_blank" rel="noopener" class="navbar__links navbar__external" id="nav-external">
+      テセ絵本プロジェクト ↗
+    </a>
+  </div>
+</nav>
+
+<!-- ページヒーロー -->
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <span class="tag tag--orange">✏️ 制作過程</span>
+    <h1>絵コンテギャラリー</h1>
+    <p>制作中のラフスケッチを順番に公開しています。<br>物語が生まれる瞬間をご覧ください。</p>
+  </div>
+</section>
+
+<!-- 進捗バー（スティッキー） -->
+<div class="gallery-progress" aria-label="制作進捗">
+  <div class="gallery-progress__inner">
+    <span class="gallery-progress__label">📊 制作進捗</span>
+    <div class="gallery-progress__bar-wrap">
+      <div class="gallery-progress__bar-fill" id="progress-bar" style="width:0%"></div>
+    </div>
+    <span class="gallery-progress__count" id="progress-label">読み込み中...</span>
+  </div>
+</div>
+
+<!-- ギャラリーグリッド -->
+<main class="gallery-section">
+  <div class="container">
+    <div class="gallery-grid" id="gallery-grid" aria-label="絵コンテ一覧">
+      <!-- JSで生成 -->
+    </div>
+  </div>
+</main>
+
+<!-- 応援導線 -->
+<section style="background:var(--cream-dark); padding:64px 0; text-align:center;">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom:12px;">更新をいち早くチェックしたい方へ</h2>
+    <p style="color:var(--text-light); font-size:.9rem; margin-bottom:28px;">新しい絵コンテが公開されたら、応援者に先行でお知らせします。</p>
+    <a href="/support/" class="btn btn--primary" id="gallery-support-btn">🤝 応援者として登録する</a>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <div class="footer__brand">テセ絵本 制作過程・公開サイト</div>
+      <p class="footer__tagline">元プロサッカー選手・鄭大世さんの物語を絵本に。</p>
+    </div>
+    <div class="footer__links">
+      <a href="/" id="footer-home">トップ</a>
+      <a href="/storyboard/" id="footer-storyboard">絵コンテギャラリー</a>
+      <a href="/support/" id="footer-support">応援する</a>
+      <a href="https://tese-ehon.framer.website/" target="_blank" rel="noopener" id="footer-external">テセ絵本プロジェクト ↗</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer__copy">© 2025 テセ絵本プロジェクト（はなうたFC）All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- モーダル -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="絵コンテ詳細">
+  <div class="modal">
+    <button class="modal__close" id="modal-close" aria-label="閉じる">✕</button>
+    <div class="modal__content">
+      <div class="modal__img-wrap">
+        <img id="modal-img" src="" alt="絵コンテ詳細" />
+      </div>
+      <div class="modal__body">
+        <p class="modal__num" id="modal-num"></p>
+        <h2 class="modal__title" id="modal-title"></h2>
+        <p class="modal__divider">📖 絵本テキスト</p>
+        <p class="modal__text" id="modal-text"></p>
+        <div class="modal__note" id="modal-note-wrap">
+          <span class="modal__note-label">✏️ 制作ノート</span>
+          <span id="modal-note"></span>
+        </div>
+        <p class="modal__date" id="modal-date"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/storyboard.js"></script>
+</body>
+</html>
