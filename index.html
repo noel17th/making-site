@@ -672,14 +672,19 @@
     <div class="modal__body">
       <h3 class="modal__title" id="modal-title"></h3>
       <p class="modal__text" id="modal-text"></p>
-      <div class="modal__note">
+      <div class="modal__note" id="modal-note-wrap" style="margin-bottom: 24px;">
         <strong>✏️ 制作ノート</strong>
         <span id="modal-note"></span>
+      </div>
+      <div id="modal-x-post-container" style="display:none;">
+        <span class="modal__x-post-label">🐦 関連するポスト</span>
+        <div id="modal-x-post" class="modal__x-post"></div>
       </div>
     </div>
   </div>
 </div>
 
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

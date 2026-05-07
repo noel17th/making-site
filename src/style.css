@@ -252,6 +252,28 @@ a   { text-decoration: none; color: inherit; }
   transition: opacity .6s ease, transform .6s ease;
 }
 
+.hero__latest-img:hover::after { opacity: 1; }
+
+/* --- モーダル内 X ポスト --- */
+.modal__x-post {
+  margin-top: 32px;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  border: 1px solid var(--cream-dark);
+}
+
+.modal__x-post-label {
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 12px;
+  display: block;
+}
+
 .fade-in.visible {
   opacity: 1;
   transform: none;

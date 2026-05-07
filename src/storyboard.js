@@ -21,6 +21,25 @@ function openModal(page) {
   document.getElementById('modal-text').textContent = page.text
   document.getElementById('modal-note').textContent = page.note || '（準備中）'
   document.getElementById('modal-date').textContent = formatDate(page.publishedAt)
+  
+  // Xポストの埋め込み
+  const xPostContainer = document.getElementById('modal-x-post-container')
+  const xPostArea = document.getElementById('modal-x-post')
+  xPostArea.innerHTML = '' // 以前の内容をクリア
+  
+  if (page.xPostId) {
+    xPostContainer.style.display = 'block'
+    if (window.twttr && window.twttr.widgets) {
+      window.twttr.widgets.createTweet(
+        page.xPostId,
+        xPostArea,
+        { theme: 'light', maxWidth: 550, align: 'center' }
+      )
+    }
+  } else {
+    xPostContainer.style.display = 'none'
+  }
+
   overlay.classList.add('open')
   document.body.style.overflow = 'hidden'
 }
